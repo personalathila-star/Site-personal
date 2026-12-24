@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10231f">
+  <meta name="description" content="Acompanhamento personalizado com Áthila Cerqueira. Treinos duas vezes por semana, avaliação física periódica e planos flexíveis.">
+  <title>Áthila Cerqueira | Personal Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #10231f;
+      --forest-2: #18332c;
+      --forest-3: #24463b;
+      --lime: #d7fa62;
+      --lime-2: #c9ee50;
+      --paper: #f4f5ef;
+      --white: #ffffff;
+      --ink: #15221e;
+      --muted: #63716b;
+      --line: #dce3da;
+      --shadow: 0 22px 60px rgba(9, 29, 23, .13);
+      --radius: 22px;
+      color-scheme: light;
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", Arial, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #7da91b; outline-offset: 4px; }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--forest-3); font-size: .76rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--lime-2); }
+    .section { padding: 104px 0; }
+    .section-heading { max-width: 690px; margin-bottom: 42px; }
+    .section-heading h2 { margin: 12px 0 14px; color: var(--forest); font: 800 clamp(2rem, 4vw, 3.4rem)/1.08 Manrope, sans-serif; letter-spacing: -.055em; }
+    .section-heading p { max-width: 590px; margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .btn { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 11px; padding: 0 23px; border: 0; border-radius: 999px; background: var(--lime); color: var(--forest); font-weight: 800; box-shadow: 0 8px 20px rgba(215, 250, 98, .16); transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+    .btn:hover { transform: translateY(-2px); background: var(--lime-2); box-shadow: 0 12px 25px rgba(215, 250, 98, .22); }
+    .btn-dark { background: var(--forest); color: var(--white); box-shadow: none; }
+    .btn-dark:hover { background: var(--forest-3); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.28); background: transparent; color: var(--white); box-shadow: none; }
+    .btn-outline:hover { background: rgba(255,255,255,.08); }
+    .arrow { font-size: 1.2rem; line-height: 1; }
+
+    /* Header */
+    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(16, 35, 31, .96); color: var(--white); border-bottom: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(14px); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 230px; }
+    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: var(--lime); color: var(--forest); font: 800 1rem Manrope, sans-serif; letter-spacing: -.08em; }
+    .brand-name { display: block; font: 800 1rem Manrope, sans-serif; letter-spacing: -.025em; }
+    .brand-sub { display: block; margin-top: 1px; color: #afc2b7; font-size: .72rem; letter-spacing: .025em; }
+    .main-nav { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 30px); }
+    .main-nav a:not(.btn) { color: #d2ddd7; font-size: .88rem; font-weight: 600; transition: color .2s ease; }
+    .main-nav a:not(.btn):hover { color: var(--lime); }
+    .header-cta { min-height: 46px; padding-inline: 19px; font-size: .86rem; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; background: transparent; color: white; font-size: 1.3rem; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 86px 0 84px; background: radial-gradient(circle at 83% 24%, rgba(72, 119, 89, .34), transparent 28%), linear-gradient(124deg, #10231f 0%, #17342c 58%, #203e32 100%); color: var(--white); }
+    .hero::before { position: absolute; inset: 0; content: ""; opacity: .11; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px); background-size: 52px 52px; mask-image: linear-gradient(90deg, transparent, black 70%); }
+    .hero::after { position: absolute; right: -175px; bottom: -365px; width: 650px; height: 650px; content: ""; border: 1px solid rgba(215,250,98,.2); border-radius: 50%; box-shadow: 0 0 0 55px rgba(215,250,98,.025), 0 0 0 110px rgba(215,250,98,.02); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 70px; }
+    .hero .eyebrow { color: var(--lime); }
+    .hero h1 { max-width: 690px; margin: 19px 0 21px; font: 800 clamp(2.85rem, 6.2vw, 5.35rem)/.99 Manrope, sans-serif; letter-spacing: -.07em; }
+    .hero h1 span { color: var(--lime); }
+    .hero-lead { max-width: 580px; margin: 0; color: #c2d0c8; font-size: clamp(1.02rem, 1.7vw, 1.18rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 37px; color: #d1ddd5; font-size: .83rem; }
+    .hero-proof span { display: inline-flex; align-items: center; gap: 8px; }
+    .proof-dot { display: inline-grid; width: 19px; height: 19px; place-items: center; border-radius: 50%; background: rgba(215,250,98,.15); color: var(--lime); font-size: .72rem; font-weight: 900; }
+    .evaluation-card { position: relative; padding: 26px; border: 1px solid rgba(255,255,255,.16); border-radius: 25px; background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.055)); box-shadow: 0 28px 70px rgba(0,0,0,.2); backdrop-filter: blur(12px); transform: rotate(1.3deg); }
+    .evaluation-card::before { position: absolute; z-index: -1; top: 23px; right: -17px; bottom: -17px; left: 17px; content: ""; border: 1px solid rgba(215,250,98,.35); border-radius: 25px; }
+    .eval-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 19px; border-bottom: 1px solid rgba(255,255,255,.15); }
+    .eval-label { color: #c5d2cb; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eval-tag { padding: 5px 9px; border: 1px solid rgba(215,250,98,.36); border-radius: 30px; color: var(--lime); font-size: .68rem; font-weight: 700; }
+    .eval-title { margin: 20px 0 17px; font: 800 1.45rem Manrope, sans-serif; letter-spacing: -.04em; }
+    .eval-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .metric { min-height: 104px; padding: 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 15px; background: rgba(8,25,20,.22); }
+    .metric-icon { display: grid; width: 27px; height: 27px; place-items: center; margin-bottom: 9px; border-radius: 8px; background: rgba(215,250,98,.12); color: var(--lime); font-size: .85rem; }
+    .metric strong { display: block; font-size: .82rem; }
+    .metric small { color: #afc2b7; font-size: .72rem; }
+    .eval-foot { display: flex; align-items: center; gap: 10px; margin-top: 18px; color: #b8c9bf; font-size: .75rem; }
+    .eval-foot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 5px rgba(215,250,98,.12); }
+    .hero-bottom { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 72px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,.14); }
+    .hero-stat { display: flex; align-items: center; gap: 13px; }
+    .hero-stat b { color: var(--lime); font: 800 1.45rem Manrope, sans-serif; letter-spacing: -.05em; }
+    .hero-stat span { max-width: 145px; color: #c2d0c8; font-size: .82rem; line-height: 1.3; }
+
+    /* About */
+    .benefits-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .benefit-card { min-height: 245px; padding: 25px 23px; border: 1px solid var(--line); border-radius: 19px; background: var(--white); transition: transform .2s ease, box-shadow .2s ease; }
+    .benefit-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .benefit-icon { display: grid; width: 47px; height: 47px; place-items: center; margin-bottom: 24px; border-radius: 15px; background: #edf5d8; color: var(--forest); font-size: 1.2rem; }
+    .benefit-card h3 { margin: 0 0 9px; color: var(--forest); font: 800 1.05rem Manrope, sans-serif; letter-spacing: -.025em; }
+    .benefit-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .assessment-band { display: grid; grid-template-columns: .82fr 1.18fr; gap: 40px; align-items: center; margin-top: 26px; padding: 36px; border-radius: 24px; background: var(--forest); color: white; }
+    .assessment-band h3 { max-width: 370px; margin: 0 0 10px; font: 800 1.65rem/1.15 Manrope, sans-serif; letter-spacing: -.045em; }
+    .assessment-band p { margin: 0; color: #bbcbc2; font-size: .9rem; }
+    .assessment-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .assessment-item { display: flex; align-items: center; gap: 10px; min-height: 49px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.13); border-radius: 12px; color: #edf3ee; font-size: .84rem; }
+    .assessment-item span { color: var(--lime); font-size: 1rem; }
+
+    /* Method */
+    .method-section { background: #e9eee6; }
+    .method-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 70px; align-items: start; }
+    .method-intro { position: sticky; top: 120px; }
+    .method-intro h2 { margin: 12px 0 16px; color: var(--forest); font: 800 clamp(2rem,4vw,3.2rem)/1.07 Manrope,sans-serif; letter-spacing: -.055em; }
+    .method-intro p { margin: 0 0 25px; color: var(--muted); }
+    .method-steps { display: grid; gap: 0; }
+    .method-step { display: grid; grid-template-columns: 54px 1fr; gap: 19px; padding: 24px 0; border-bottom: 1px solid #ccd7cd; }
+    .method-step:first-child { padding-top: 0; }
+    .step-no { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 14px; background: var(--lime); color: var(--forest); font: 800 1rem Manrope,sans-serif; }
+    .method-step h3 { margin: 1px 0 6px; color: var(--forest); font: 800 1.12rem Manrope,sans-serif; }
+    .method-step p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+    /* Pricing */
+    .pricing-section { background: var(--white); }
+    .pricing-header { display: flex; align-items: end; justify-content: space-between; gap: 25px; }
+    .weeks-switch { display: inline-flex; flex-shrink: 0; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+    .weeks-switch button { min-height: 39px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: .8rem; font-weight: 700; }
+    .weeks-switch button[aria-pressed="true"] { background: var(--forest); color: white; box-shadow: 0 3px 9px rgba(16,35,31,.16); }
+    .plans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 12px; }
+    .plan-card { position: relative; overflow: hidden; padding: 33px; border: 1px solid var(--line); border-radius: 23px; background: var(--paper); }
+    .plan-card.featured { border: 2px solid var(--forest); background: var(--forest); color: white; box-shadow: 0 20px 45px rgba(16,35,31,.14); }
+    .plan-kicker { display: inline-block; margin-bottom: 13px; color: var(--forest-3); font-size: .73rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .featured .plan-kicker { color: var(--lime); }
+    .plan-card h3 { margin: 0; color: var(--forest); font: 800 1.5rem Manrope,sans-serif; letter-spacing: -.04em; }
+    .featured h3 { color: white; }
+    .plan-desc { min-height: 48px; margin: 9px 0 21px; color: var(--muted); font-size: .91rem; }
+    .featured .plan-desc { color: #bdcec4; }
+    .monthly-price { display: flex; align-items: baseline; gap: 7px; margin-bottom: 6px; color: var(--forest); }
+    .featured .monthly-price { color: white; }
+    .monthly-price strong { font: 800 clamp(2.5rem,5vw,3.4rem)/1 Manrope,sans-serif; letter-spacing: -.065em; }
+    .monthly-price span { color: var(--muted); font-size: .85rem; }
+    .featured .monthly-price span { color: #b9c9c0; }
+    .payment-note { min-height: 27px; color: var(--muted); font-size: .79rem; }
+    .featured .payment-note { color: #b9c9c0; }
+    .per-class { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 23px 0 24px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .86rem; }
+    .featured .per-class { border-color: rgba(255,255,255,.17); }
+    .per-class b { color: var(--forest); font: 800 1.04rem Manrope,sans-serif; white-space: nowrap; }
+    .featured .per-class b { color: var(--lime); }
+    .plan-includes { display: grid; gap: 10px; margin: 0 0 25px; padding: 0; list-style: none; color: var(--muted); font-size: .88rem; }
+    .featured .plan-includes { color: #d2ded7; }
+    .plan-includes li { display: flex; gap: 9px; }
+    .plan-includes li::before { content: "✓"; color: #70951c; font-weight: 900; }
+    .featured .plan-includes li::before { color: var(--lime); }
+    .plan-card .btn { width: 100%; }
+    .featured .btn { background: var(--lime); color: var(--forest); }
+    .pricing-note { margin: 20px 0 0; padding: 15px 18px; border-radius: 13px; background: #f3f6ed; color: var(--muted); font-size: .83rem; }
+    .pricing-note b { color: var(--forest); }
+
+    /* Conditions */
+    .conditions-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+    .condition { display: flex; gap: 16px; padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: white; }
+    .condition-symbol { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border-radius: 12px; background: #edf5d8; color: var(--forest); font-size: 1.05rem; }
+    .condition h3 { margin: 1px 0 5px; color: var(--forest); font: 800 .98rem Manrope,sans-serif; }
+    .condition p { margin: 0; color: var(--muted); font-size: .87rem; }
+    .contract-callout { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 22px; padding: 24px 27px; border-radius: 18px; background: #eaf1dd; }
+    .contract-callout strong { display: block; color: var(--forest); font: 800 1rem Manrope,sans-serif; }
+    .contract-callout span { display: block; margin-top: 3px; color: var(--muted); font-size: .84rem; }
+    .text-button { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; padding: 11px 0; border: 0; background: transparent; color: var(--forest); font-weight: 800; }
+    .text-button:hover { color: #537611; }
+
+    /* Contact */
+    .contact-section { position: relative; overflow: hidden; background: var(--forest); color: white; }
+    .contact-section::before { position: absolute; top: -280px; right: -190px; width: 620px; height: 620px; border: 1px solid rgba(215,250,98,.17); border-radius: 50%; content: ""; box-shadow: 0 0 0 60px rgba(215,250,98,.025), 0 0 0 120px rgba(215,250,98,.02); }
+    .contact-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .82fr 1.18fr; gap: 70px; align-items: start; }
+    .contact-copy .eyebrow { color: var(--lime); }
+    .contact-copy h2 { margin: 13px 0 17px; font: 800 clamp(2.2rem,4.4vw,3.7rem)/1.04 Manrope,sans-serif; letter-spacing: -.06em; }
+    .contact-copy p { margin: 0; color: #bfcec6; }
+    .contact-detail { display: flex; align-items: center; gap: 13px; margin-top: 31px; color: #e6eee9; }
+    .contact-detail-icon { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 14px; background: rgba(215,250,98,.13); color: var(--lime); }
+    .contact-detail small { display: block; color: #9eb3a7; font-size: .72rem; }
+    .contact-detail b { font-size: .93rem; }
+    .contact-form { padding: 31px; border: 1px solid rgba(255,255,255,.15); border-radius: 22px; background: rgba(255,255,255,.07); box-shadow: 0 25px 60px rgba(0,0,0,.12); }
+    .form-title { margin: 0 0 5px; font: 800 1.25rem Manrope,sans-serif; }
+    .form-subtitle { margin: 0 0 23px; color: #b8c9c0; font-size: .84rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #e4ece7; font-size: .79rem; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 49px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.19); border-radius: 11px; outline: none; background: #f8faf5; color: var(--ink); font-size: .9rem; }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(215,250,98,.16); }
+    .form-check { display: flex; align-items: flex-start; gap: 10px; margin: 17px 0 19px; color: #c6d4cc; font-size: .78rem; line-height: 1.45; }
+    .form-check input { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 2px; accent-color: var(--lime); }
+    .form-check a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+    .submit-btn { width: 100%; }
+    .form-privacy { margin: 12px 0 0; color: #9fb2a7; font-size: .72rem; text-align: center; }
+    .form-error { display: none; margin: 12px 0 0; color: #ffcfbf; font-size: .8rem; }
+    .form-error.visible { display: block; }
+
+    /* Footer + floating */
+    .footer { padding: 30px 0 34px; background: #0a1915; color: #a9bbb1; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { color: white; font: 800 .95rem Manrope,sans-serif; }
+    .footer small { display: block; margin-top: 4px; color: #8fa398; font-size: .75rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: .8rem; }
+    .footer-links a:hover { color: var(--lime); }
+    .floating-wa { position: fixed; z-index: 15; right: 23px; bottom: 22px; display: flex; width: 58px; height: 58px; align-items: center; justify-content: center; border: 3px solid rgba(255,255,255,.85); border-radius: 50%; background: #25d366; color: white; font-size: 1.6rem; box-shadow: 0 8px 25px rgba(0,0,0,.22); transition: transform .2s ease; }
+    .floating-wa:hover { transform: translateY(-4px) scale(1.04); }
+
+    /* Contract dialog */
+    dialog { width: min(760px, calc(100% - 28px)); max-height: min(88vh, 900px); padding: 0; overflow: hidden; border: 0; border-radius: 22px; background: white; color: var(--ink); box-shadow: 0 30px 90px rgba(0,0,0,.35); }
+    dialog::backdrop { background: rgba(5,18,14,.72); backdrop-filter: blur(5px); }
+    .dialog-head { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 25px; border-bottom: 1px solid var(--line); background: white; }
+    .dialog-head small { display: block; color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .dialog-head h2 { margin: 3px 0 0; color: var(--forest); font: 800 1.25rem Manrope,sans-serif; }
+    .dialog-close { display: grid; width: 39px; height: 39px; flex-shrink: 0; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--forest); font-size: 1.25rem; }
+    .dialog-body { max-height: calc(88vh - 150px); overflow: auto; padding: 25px; }
+    .contract-intro { margin: 0 0 22px; padding: 16px; border-radius: 13px; background: #edf4df; color: #40513d; font-size: .88rem; }
+    .contract-block { margin: 0 0 19px; }
+    .contract-block h3 { margin: 0 0 6px; color: var(--forest); font: 800 1rem Manrope,sans-serif; }
+    .contract-block p { margin: 0; color: #53625b; font-size: .88rem; }
+    .contract-block ul { margin: 7px 0 0; padding-left: 20px; color: #53625b; font-size: .88rem; }
+    .contract-notice { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    .dialog-actions { display: flex; justify-content: space-between; gap: 12px; padding: 17px 25px; border-top: 1px solid var(--line); background: #fbfcf9; }
+    .dialog-actions .btn { min-height: 46px; padding-inline: 17px; font-size: .82rem; }
+    .dialog-actions .btn-outline-light { border: 1px solid var(--line); background: white; color: var(--forest); box-shadow: none; }
+
+    @media (max-width: 980px) {
+      .main-nav { gap: 14px; }
+      .main-nav a:not(.btn) { font-size: .8rem; }
+      .hero-grid { gap: 40px; }
+      .benefits-grid { grid-template-columns: repeat(2,1fr); }
+      .contact-grid { gap: 42px; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 34px, 560px); }
+      .section { padding: 76px 0; }
+      .header-inner { min-height: 72px; }
+      .brand { min-width: 0; }
+      .main-nav { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 16px 22px 22px; border-top: 1px solid rgba(255,255,255,.1); background: var(--forest); }
+      .main-nav.open { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 15px; }
+      .main-nav a:not(.btn) { padding: 7px 0; font-size: .9rem; }
+      .main-nav .header-cta { grid-column: 1 / -1; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .hero { padding: 65px 0 53px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 45px; }
+      .hero h1 { max-width: 570px; font-size: clamp(2.75rem, 12vw, 4.2rem); }
+      .evaluation-card { width: min(100%, 480px); margin-inline: auto; transform: none; }
+      .evaluation-card::before { right: -8px; bottom: -8px; left: 8px; }
+      .hero-bottom { gap: 13px; margin-top: 47px; }
+      .hero-stat { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .hero-stat b { font-size: 1.3rem; }
+      .hero-stat span { font-size: .74rem; }
+      .benefits-grid { gap: 11px; }
+      .benefit-card { min-height: auto; padding: 20px 17px; }
+      .benefit-icon { margin-bottom: 17px; }
+      .assessment-band { grid-template-columns: 1fr; gap: 24px; padding: 27px 22px; }
+      .method-grid { grid-template-columns: 1fr; gap: 35px; }
+      .method-intro { position: static; }
+      .pricing-header { display: block; }
+      .weeks-switch { margin: 3px 0 17px; }
+      .plans-grid { grid-template-columns: 1fr; }
+      .plan-card { padding: 27px 23px; }
+      .conditions-grid { grid-template-columns: 1fr; }
+      .contract-callout { align-items: flex-start; flex-direction: column; gap: 12px; padding: 22px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 34px; }
+      .contact-form { padding: 24px 19px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .floating-wa { right: 15px; bottom: 15px; width: 54px; height: 54px; }
+    }
+    @media (max-width: 430px) {
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .hero-proof { gap: 11px 16px; }
+      .hero-bottom { grid-template-columns: repeat(3,1fr); }
+      .eval-metrics { gap: 8px; }
+      .metric { min-height: 100px; padding: 11px; }
+      .assessment-list { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .dialog-actions { flex-direction: column-reverse; }
+      .dialog-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      dialog[open], dialog[open] * { visibility: visible !important; }
+      dialog[open] { position: absolute; inset: 0 auto auto 0; width: 100%; max-height: none; overflow: visible; border-radius: 0; box-shadow: none; }
+      .dialog-head, .dialog-actions, .dialog-close { display: none !important; }
+      .dialog-body { max-height: none; overflow: visible; padding: 0; }
+      .contract-intro { border: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Áthila Cerqueira, início">
+        <span class="brand-mark">AC</span>
+        <span><span class="brand-name">Áthila Cerqueira</span><span class="brand-sub">PERSONAL TRAINER · CREF 017629-G/BA</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#acompanhamento">Acompanhamento</a>
+        <a href="#metodo">Como funciona</a>
+        <a href="#planos">Planos</a>
+        <a href="#condicoes">Condições</a>
+        <a class="btn header-cta" href="#contato">Quero começar <span class="arrow">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Treinamento personalizado</span>
+            <h1>Treino com direção. <span>Evolução que você mede.</span></h1>
+            <p class="hero-lead">Um acompanhamento próximo, planejado para o seu objetivo e para a sua rotina. Duas aulas por semana, avaliação física periódica e atenção à sua evolução em cada etapa.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#planos">Conhecer os planos <span class="arrow">↗</span></a>
+              <button class="btn btn-outline" type="button" data-open-contract>Ver condições do contrato</button>
+            </div>
+            <div class="hero-proof">
+              <span><i class="proof-dot">✓</i> Profissional registrado</span>
+              <span><i class="proof-dot">✓</i> Avaliação incluída</span>
+              <span><i class="proof-dot">✓</i> Até 2 pessoas por horário</span>
+            </div>
+          </div>
+          <div class="evaluation-card" aria-label="Resumo dos itens da avaliação física">
+            <div class="eval-top"><span class="eval-label">Seu acompanhamento</span><span class="eval-tag">EVOLUÇÃO INDIVIDUAL</span></div>
+            <h2 class="eval-title">Avaliação física</h2>
+            <div class="eval-metrics">
+              <div class="metric"><span class="metric-icon">⌁</span><strong>VO₂ máximo</strong><small>Capacidade cardiorrespiratória</small></div>
+              <div class="metric"><span class="metric-icon">◒</span><strong>Composição corporal</strong><small>Percentual de gordura</small></div>
+              <div class="metric"><span class="metric-icon">↟</span><strong>Teste de salto</strong><small>Potência muscular</small></div>
+              <div class="metric"><span class="metric-icon">↔</span><strong>Flexibilidade</strong><small>Banco de Wells</small></div>
+            </div>
+            <div class="eval-foot">Reavaliações periódicas, sem custo adicional</div>
+          </div>
+        </div>
+        <div class="hero-bottom" aria-label="Características do acompanhamento">
+          <div class="hero-stat"><b>2×</b><span>Aulas por semana</span></div>
+          <div class="hero-stat"><b>35–60</b><span>Minutos por aula</span></div>
+          <div class="hero-stat"><b>1–2</b><span>Alunos por horário</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="acompanhamento">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Mais do que uma ficha de treino</span>
+          <h2>Um plano pensado para a sua vida.</h2>
+          <p>O acompanhamento é ajustado ao seu nível, à sua disponibilidade e ao que você deseja conquistar — com orientação profissional e metas realistas.</p>
+        </div>
+        <div class="benefits-grid">
+          <article class="benefit-card"><span class="benefit-icon">◎</span><h3>Treino individualizado</h3><p>Exercícios e intensidade ajustados ao seu ritmo, às suas necessidades e ao seu objetivo.</p></article>
+          <article class="benefit-card"><span class="benefit-icon">↗</span><h3>Evolução acompanhada</h3><p>Avaliações periódicas para observar seus resultados e orientar os próximos passos.</p></article>
+          <article class="benefit-card"><span class="benefit-icon">◷</span><h3>Rotina organizada</h3><p>Duas aulas semanais, com duração de 35 a 60 minutos e horários combinados.</p></article>
+          <article class="benefit-card"><span class="benefit-icon">✳</span><h3>Objetivos diversos</h3><p>Emagrecimento, hipertrofia, condicionamento físico ou saúde e qualidade de vida.</p></article>
+        </div>
+        <div class="assessment-band">
+          <div><span class="eyebrow" style="color:var(--lime)">Incluída no acompanhamento</span><h3>Você acompanha o progresso. Não fica no achismo.</h3><p>A avaliação começa pelo seu ponto de partida. Os resultados ajudam a orientar o planejamento do treino.</p></div>
+          <div class="assessment-list">
+            <div class="assessment-item"><span>✓</span> VO₂ máximo</div>
+            <div class="assessment-item"><span>✓</span> Percentual de gordura</div>
+            <div class="assessment-item"><span>✓</span> Teste de salto</div>
+            <div class="assessment-item"><span>✓</span> Flexibilidade — Banco de Wells</div>
+            <div class="assessment-item"><span>+</span> Simetria muscular, quando necessário</div>
+            <div class="assessment-item"><span>+</span> Bioimpedância, quando necessário</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="metodo">
+      <div class="container method-grid">
+        <div class="method-intro">
+          <span class="eyebrow">Seu início, passo a passo</span>
+          <h2>Começar é mais simples do que parece.</h2>
+          <p>Você escolhe o formato de acompanhamento. Depois, alinhamos os horários e encaminhamos o contrato para leitura e assinatura.</p>
+          <a class="btn btn-dark" href="#contato">Conversar com Áthila <span class="arrow">↗</span></a>
+        </div>
+        <div class="method-steps">
+          <article class="method-step"><span class="step-no">01</span><div><h3>Escolha seu plano</h3><p>Turma compartilhada, com no máximo duas pessoas, ou horário exclusivo só para você.</p></div></article>
+          <article class="method-step"><span class="step-no">02</span><div><h3>Combine os horários</h3><p>Depois de demonstrar interesse, conversamos para encontrar os horários disponíveis que funcionam para sua rotina.</p></div></article>
+          <article class="method-step"><span class="step-no">03</span><div><h3>Leia e assine o contrato</h3><p>Você recebe o documento para conferir as condições e realizar a assinatura pelo celular.</p></div></article>
+          <article class="method-step"><span class="step-no">04</span><div><h3>Comece a sua evolução</h3><p>Com os combinados definidos, iniciamos seu acompanhamento e registramos seu ponto de partida.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="planos">
+      <div class="container">
+        <div class="pricing-header">
+          <div class="section-heading">
+            <span class="eyebrow">Planos e investimento</span>
+            <h2>Escolha como prefere treinar.</h2>
+            <p>Os dois formatos incluem duas aulas por semana e avaliação física periódica.</p>
+          </div>
+          <div class="weeks-switch" role="group" aria-label="Simular valor por aula">
+            <button type="button" data-weeks="4" aria-pressed="true">4 semanas</button>
+            <button type="button" data-weeks="5" aria-pressed="false">5 semanas</button>
+          </div>
+        </div>
+        <div class="plans-grid">
+          <article class="plan-card">
+            <span class="plan-kicker">Compartilhe o horário</span>
+            <h3>Turma compartilhada</h3>
+            <p class="plan-desc">Treine com mais uma pessoa, mantendo o acompanhamento profissional.</p>
+            <div class="monthly-price"><strong>R$ 350</strong><span>/ mês</span></div>
+            <div class="payment-note">Mensalidade fixa</div>
+            <div class="per-class"><span>Referência por aula</span><b data-price="350">R$ 43,75</b></div>
+            <ul class="plan-includes"><li>2 aulas por semana</li><li>Máximo de 2 alunos por horário</li><li>Avaliação física incluída</li><li>35 a 60 minutos por aula</li></ul>
+            <button class="btn btn-dark" type="button" data-select-plan="Turma compartilhada">Tenho interesse <span class="arrow">↗</span></button>
+          </article>
+          <article class="plan-card featured">
+            <span class="plan-kicker">Mais exclusividade</span>
+            <h3>Horário exclusivo</h3>
+            <p class="plan-desc">Um horário reservado só para você, sem dividir a aula com outro aluno.</p>
+            <div class="monthly-price"><strong>R$ 600</strong><span>/ mês no Pix ou dinheiro</span></div>
+            <div class="payment-note">No cartão de crédito: R$ 650 / mês</div>
+            <div class="per-class"><span>Referência por aula</span><b><span data-price="600">R$ 75,00</span> Pix · <span data-price="650">R$ 81,25</span> cartão</b></div>
+            <ul class="plan-includes"><li>2 aulas por semana</li><li>Horário só seu</li><li>Avaliação física incluída</li><li>35 a 60 minutos por aula</li></ul>
+            <button class="btn" type="button" data-select-plan="Horário exclusivo">Quero meu horário <span class="arrow">↗</span></button>
+          </article>
+        </div>
+        <p class="pricing-note"><b>Importante:</b> a mensalidade é fixa. O valor por aula é apenas uma referência para planejamento, considerando 2 aulas por semana. A quantidade de semanas não altera o preço mensal.</p>
+      </div>
+    </section>
+
+    <section class="section" id="condicoes">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Transparência desde o primeiro dia</span>
+          <h2>Combinados claros para todo mundo.</h2>
+          <p>Antes de contratar, confira os principais pontos do acompanhamento. O documento completo será encaminhado para sua leitura e assinatura.</p>
+        </div>
+        <div class="conditions-grid">
+          <article class="condition"><span class="condition-symbol">▣</span><div><h3>Reserva de horário</h3><p>Sua vaga e seu horário ficam reservados enquanto as mensalidades estiverem em dia, inclusive durante férias, festas e viagens.</p></div></article>
+          <article class="condition"><span class="condition-symbol">◷</span><div><h3>Faltas e feriados</h3><p>Não há reposição de aulas, exceto por motivo de saúde com atestado médico. Aulas em feriados também não têm reposição.</p></div></article>
+          <article class="condition"><span class="condition-symbol">↗</span><div><h3>Cancelamentos</h3><p>Cancelamentos devem ser avisados com pelo menos 24 horas de antecedência.</p></div></article>
+          <article class="condition"><span class="condition-symbol">⌂</span><div><h3>Academia</h3><p>O valor do personal não inclui matrícula nem mensalidade da academia onde o treino será realizado.</p></div></article>
+          <article class="condition"><span class="condition-symbol">◎</span><div><h3>Uso de imagem</h3><p>O material-base prevê autorização de uso de imagem para divulgação do trabalho, com possibilidade de revogação por escrito.</p></div></article>
+          <article class="condition"><span class="condition-symbol">✓</span><div><h3>Contrato</h3><p>Você poderá consultar as condições antes de solicitar o documento completo para assinatura pelo celular.</p></div></article>
+        </div>
+        <div class="contract-callout">
+          <div><strong>Quer conferir tudo antes de contratar?</strong><span>Consulte o resumo das condições e solicite o contrato completo pelo WhatsApp.</span></div>
+          <button class="text-button" type="button" data-open-contract>Consultar contrato <span class="arrow">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contato">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Vamos conversar?</span>
+          <h2>Seu próximo passo começa aqui.</h2>
+          <p>Preencha os dados ao lado. Sua mensagem será preparada e enviada diretamente para o WhatsApp de Áthila. Sem cadastro e sem intermediários.</p>
+          <div class="contact-detail"><span class="contact-detail-icon">⌕</span><span><small>WhatsApp</small><b>(71) 98524-5084</b></span></div>
+          <div class="contact-detail"><span class="contact-detail-icon">✳</span><span><small>Responsável técnico</small><b>Áthila Cerqueira · CREF 017629-G/BA</b></span></div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <h3 class="form-title">Conte um pouco sobre você</h3>
+          <p class="form-subtitle">Os campos com * são necessários para montar sua mensagem.</p>
+          <div class="form-grid">
+            <div class="field"><label for="studentName">Seu nome *</label><input id="studentName" name="name" type="text" placeholder="Como podemos chamar você?" autocomplete="name" required maxlength="80"></div>
+            <div class="field"><label for="studentPhone">Seu WhatsApp</label><input id="studentPhone" name="phone" type="tel" placeholder="(DDD) 9 0000-0000" autocomplete="tel" inputmode="tel"></div>
+            <div class="field"><label for="studentPlan">Plano de interesse *</label><select id="studentPlan" name="plan" required><option value="">Selecione uma opção</option><option>Turma compartilhada — R$ 350/mês</option><option>Horário exclusivo — R$ 600/mês no Pix/dinheiro</option><option>Horário exclusivo — R$ 650/mês no cartão</option><option>Ainda tenho dúvidas sobre os planos</option></select></div>
+            <div class="field"><label for="studentGoal">Seu objetivo</label><select id="studentGoal" name="goal"><option value="Ainda quero conversar sobre isso">Quero conversar sobre isso</option><option>Emagrecimento</option><option>Hipertrofia</option><option>Condicionamento físico</option><option>Saúde e qualidade de vida</option><option>Outro objetivo</option></select></div>
+            <div class="field full"><label for="studentTime">Melhor período para treinar</label><select id="studentTime" name="time"><option value="A combinar">A combinar</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Tenho flexibilidade de horários</option></select></div>
+            <div class="field full"><label for="studentMessage">Mensagem (opcional)</label><textarea id="studentMessage" name="message" placeholder="Escreva uma dúvida ou conte o que você procura..."></textarea></div>
+          </div>
+          <label class="form-check"><input id="contractRequest" type="checkbox"><span>Quero receber o contrato completo para ler e assinar antes de iniciar.</span></label>
+          <button class="btn submit-btn" type="submit">Enviar mensagem pelo WhatsApp <span class="arrow">↗</span></button>
+          <p class="form-privacy">Seus dados não são armazenados neste site. A mensagem será aberta no WhatsApp para você revisar e enviar.</p>
+          <p class="form-error" id="formError" role="alert">Não foi possível abrir o WhatsApp. Confira sua conexão ou fale diretamente pelo número informado.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><span class="footer-brand">Áthila Cerqueira · Personal Trainer</span><small>Áthila Romero De Araújo Cerqueira · Profissional de Educação Física · CREF 017629-G/BA</small><small>© <span id="year">2026</span> Todos os direitos reservados.</small></div>
+      <div class="footer-links"><a href="#inicio">Voltar ao topo ↑</a><a href="#planos">Planos</a><a href="#contato">Contato</a><button class="text-button" type="button" data-open-contract style="color:#d7fa62;padding:0">Condições do contrato</button></div>
+    </div>
+  </footer>
+
+  <a class="floating-wa" data-whatsapp-link href="https://wa.me/5571985245084" target="_blank" rel="noopener" aria-label="Falar com Áthila pelo WhatsApp" title="Falar no WhatsApp">✆</a>
+
+  <dialog id="contractDialog" aria-labelledby="contractTitle">
+    <div class="dialog-head">
+      <div><small>Leia antes de contratar</small><h2 id="contractTitle">Condições do acompanhamento</h2></div>
+      <button class="dialog-close" type="button" data-close-contract aria-label="Fechar">×</button>
+    </div>
+    <div class="dialog-body">
+      <p class="contract-intro">Este é um resumo das condições apresentadas no material do profissional. Ele serve para consulta prévia e não substitui o contrato individual completo, que deverá ser enviado para leitura e assinatura antes do início do acompanhamento.</p>
+      <div class="contract-block"><h3>1. Serviço e frequência</h3><p>O acompanhamento contempla 2 aulas por semana, com duração de 35 a 60 minutos, em horários combinados entre o profissional e o aluno. As turmas compartilhadas têm no máximo 2 pessoas. No plano exclusivo, o horário é reservado somente para um aluno.</p></div>
+      <div class="contract-block"><h3>2. Planos e valores</h3><ul><li>Turma compartilhada: R$ 350 por mês.</li><li>Horário exclusivo: R$ 600 por mês no Pix ou dinheiro.</li><li>Horário exclusivo no cartão de crédito: R$ 650 por mês.</li></ul><p>Os dois planos incluem duas aulas por semana. A mensalidade é fixa; o cálculo por aula é apenas uma referência de planejamento.</p></div>
+      <div class="contract-block"><h3>3. Avaliação física</h3><p>A avaliação periódica está incluída e pode contemplar VO₂ máximo, percentual de gordura, teste de salto e flexibilidade pelo banco de Wells. Simetria muscular e bioimpedância poderão ser utilizadas quando necessário.</p></div>
+      <div class="contract-block"><h3>4. Reserva de vaga e horário</h3><p>A vaga e o horário ficam reservados enquanto as mensalidades estiverem em dia, inclusive durante períodos de férias, festas e viagens do aluno.</p></div>
+      <div class="contract-block"><h3>5. Faltas, feriados e reposições</h3><p>Não há reposição de aulas, exceto por motivo de saúde mediante apresentação de atestado médico. Aulas realizadas em feriados também não têm reposição.</p></div>
+      <div class="contract-block"><h3>6. Cancelamentos</h3><p>O aluno deverá avisar sobre cancelamentos com antecedência mínima de 24 horas.</p></div>
+      <div class="contract-block"><h3>7. Academia</h3><p>A mensalidade do personal trainer não inclui matrícula ou mensalidade da academia onde o aluno realizará os treinos.</p></div>
+      <div class="contract-block"><h3>8. Uso de imagem</h3><p>O material-base informa que a assinatura do contrato prevê autorização de uso de imagem para divulgação do trabalho, podendo essa autorização ser revogada a qualquer momento, por escrito.</p></div>
+      <p class="contract-notice"><strong>Importante:</strong> o material fornecido não detalha pontos como vencimento, duração contratual, formas de encerramento, política de reembolso ou dados completos do contratante. Esses itens devem constar do contrato individual definitivo, a ser conferido pelas partes antes da assinatura.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-outline-light" type="button" id="printContract">Imprimir / salvar PDF</button>
+      <button class="btn" type="button" id="requestContract">Quero receber o contrato <span class="arrow">↗</span></button>
+    </div>
+  </dialog>
+
+  <script>
+    // Número identificado no HTML original. Formato: código do país + DDD + número, somente dígitos.
+    const WHATSAPP_NUMBER = "5571985245084";
+
+    const brl = (value) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const formatPrices = (weeks) => {
+      document.querySelectorAll("[data-price]").forEach((element) => {
+        const monthlyPrice = Number(element.dataset.price);
+        element.textContent = brl(monthlyPrice / (weeks * 2));
+      });
+      document.querySelectorAll("[data-weeks]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(Number(button.dataset.weeks) === weeks));
+      });
+    };
+    document.querySelectorAll("[data-weeks]").forEach((button) => {
+      button.addEventListener("click", () => formatPrices(Number(button.dataset.weeks)));
+    });
+    formatPrices(4);
+
+    const form = document.getElementById("contactForm");
+    const formError = document.getElementById("formError");
+    const contractDialog = document.getElementById("contractDialog");
+    const nav = document.getElementById("mainNav");
+    const menuToggle = document.getElementById("menuToggle");
+
+    const openWhatsApp = (message) => {
+      if (!WHATSAPP_NUMBER || !/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+        formError.classList.add("visible");
+        return;
+      }
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.location.href = url;
+    };
+
+    document.querySelectorAll("[data-whatsapp-link]").forEach((link) => {
+      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá, Áthila! Acessei seu site e gostaria de saber mais sobre o acompanhamento.")}`;
+    });
+
+    document.querySelectorAll("[data-select-plan]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const plan = button.dataset.selectPlan;
+        const select = document.getElementById("studentPlan");
+        select.value = plan === "Turma compartilhada"
+          ? "Turma compartilhada — R$ 350/mês"
+          : "Horário exclusivo — R$ 600/mês no Pix/dinheiro";
+        document.getElementById("studentName").focus({ preventScroll: true });
+        document.getElementById("contato").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      formError.classList.remove("visible");
+      if (!form.reportValidity()) return;
+      const name = document.getElementById("studentName").value.trim();
+      const phone = document.getElementById("studentPhone").value.trim() || "Não informado";
+      const plan = document.getElementById("studentPlan").value;
+      const goal = document.getElementById("studentGoal").value;
+      const time = document.getElementById("studentTime").value;
+      const personalMessage = document.getElementById("studentMessage").value.trim() || "Sem mensagem adicional.";
+      const wantsContract = document.getElementById("contractRequest").checked;
+      const message = [
+        "Olá, Áthila! Vim pelo seu site e tenho interesse no acompanhamento.",
+        "",
+        `*Nome:* ${name}`,
+        `*Meu WhatsApp:* ${phone}`,
+        `*Plano de interesse:* ${plan}`,
+        `*Objetivo:* ${goal}`,
+        `*Melhor período:* ${time}`,
+        `*Quero receber o contrato completo:* ${wantsContract ? "Sim" : "Não neste momento"}`,
+        `*Mensagem:* ${personalMessage}`,
+        "",
+        "Podemos conversar sobre horários e próximos passos?"
+      ].join("\n");
+      openWhatsApp(message);
+    });
+
+    document.querySelectorAll("[data-open-contract]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (typeof contractDialog.showModal === "function") {
+          contractDialog.showModal();
+          document.body.classList.add("modal-open");
+        }
+      });
+    });
+    document.querySelectorAll("[data-close-contract]").forEach((button) => {
+      button.addEventListener("click", () => contractDialog.close());
+    });
+    contractDialog.addEventListener("click", (event) => {
+      if (event.target === contractDialog) contractDialog.close();
+    });
+    contractDialog.addEventListener("close", () => document.body.classList.remove("modal-open"));
+    document.getElementById("printContract").addEventListener("click", () => window.print());
+    document.getElementById("requestContract").addEventListener("click", () => {
+      contractDialog.close();
+      document.getElementById("contractRequest").checked = true;
+      document.getElementById("studentName").focus({ preventScroll: true });
+      document.getElementById("contato").scrollIntoView({ behavior: "smooth" });
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menu");
+      menuToggle.textContent = "☰";
+    }));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
